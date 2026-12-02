@@ -1,0 +1,79 @@
+import{test,expect} from '@playwright/test';
+
+test.beforeEach(async({page})=>{
+    let todo = "eat healthy"
+
+    await page.goto("https://todomvc.com/examples/angular/dist/browser/#/all")
+    const todoInput = page.getByPlaceholder("What needs to be done?");
+    await todoInput.fill(todo)
+    await todoInput.press("Enter")
+})
+
+
+
+test("Add to-do",async({page})=>{
+
+   
+  
+   await expect(page.locator("(//label)[2]")).toHaveText("eat healthy")
+
+   const todo= await page.locator("(//label)[2]").innerText()
+
+   console.log("todo added ="+ todo)
+   
+   
+  
+
+    
+
+    
+
+    })
+
+    test("Workingto-do",async({page})=>{
+
+        
+        const checkbox = page.locator("//input[@class='toggle']")
+        await checkbox.check()
+        
+       await expect(page.locator("strong")).toHaveText("0");
+       console.log("checkbox working as expected")
+
+    })
+
+
+    test("Delete to-do",async({page})=>{
+
+
+        await page.locator("//input[@class='toggle']").hover()
+        const deleteButton = page.locator("//button[@class='destroy']")
+        await deleteButton.click()
+        await expect(page.locator("app-todo-item")).toHaveCount(0)
+        console.log("todo deleted as expected")
+    
+    })
+
+    test("check filter",async({page})=>{
+
+    const todoInput = page.getByPlaceholder("What needs to be done?");
+    await todoInput.fill("drink water")
+    await todoInput.press("Enter")
+    const checkbox = page.locator("(//input[@class='toggle'])[1]")
+    await checkbox.check()
+
+    await page.getByRole("link",{name:"Active"}).click()
+    await expect(page.locator("strong")).toHaveText("1");
+
+    await page.getByRole("link",{name:"Completed"}).click();
+    await expect(page.locator("strong")).toHaveText("1");
+
+    console.log("filter working as expected")
+
+
+
+
+
+
+    })
+
+
